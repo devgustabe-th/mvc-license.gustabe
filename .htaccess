@@ -1,0 +1,13 @@
+# 1. ป้องกันการเข้าถึงไฟล์ความลับ (.env, .git, .htaccess)
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 2. ป้องกันคนส่องดูรายชื่อไฟล์ในโฟลเดอร์
+Options -Indexes
+
+# 3. เปิด Rewrite Engine (มาตรฐาน)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
